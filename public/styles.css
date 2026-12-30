@@ -133,8 +133,9 @@ dialog .brand{width:135px}
 .story h2{margin:14px 0 18px}
 .story p{color:#f0eaf9;font-size:clamp(17px,1.38vw,22px);max-width:52ch;line-height:1.48}
 .next{display:grid;place-items:center;position:absolute;right:5%;bottom:5%;width:50px;height:50px;border:1px solid #ffffff66;border-radius:50%;font-size:24px;background:#160d28ae}
-.touring .chapter{display:flow-root;height:124vh;height:124svh}
-.touring .scene{position:sticky;top:0;height:100vh;height:100svh;pointer-events:auto;isolation:isolate;box-shadow:0 -18px 80px #09031488}
+.touring .chapter{height:100vh;height:100dvh;position:sticky;top:0;pointer-events:none;perspective:1500px}
+.touring .chapter:not(:last-child){margin-bottom:24svh}
+.touring .scene{height:100%;transform-origin:50% 100%;pointer-events:auto;isolation:isolate;box-shadow:0 -18px 80px #09031488}
 .touring .scene:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0e091bf5,transparent 62%),radial-gradient(ellipse 83% 86% at 0% 100%,#100820 12%,#120921ef 46%,transparent 91%)}
 .touring .story{position:absolute;left:6%;bottom:8%;padding:0;width:min(54%,760px)}
 .touring .next{bottom:8%}
@@ -250,8 +251,8 @@ dialog .brand{width:135px}
  80%,100%{stroke-dashoffset:0;opacity:0}
 }
 @keyframes sweep{
- from{transform:perspective(160vw) translateY(var(--rise,0%)) translateX(-1.7%) rotateY(5deg) rotateX(3deg) scale(var(--zoom,1)) scale(.915)}
- to{transform:perspective(160vw) translateY(var(--rise,0%)) translateX(1%) rotateY(-2deg) scale(var(--zoom,1)) scale(.966)}
+ from{transform:perspective(160vw) translateX(-1.7%) rotateY(5deg) rotateX(3deg) scale(.915)}
+ to{transform:perspective(160vw) translateX(1%) rotateY(-2deg) scale(.966)}
 }
 
 #product,#automation,#about,#workflows:not(.touring) .chapter,main :focus-visible{scroll-margin-top:var(--clear)}
