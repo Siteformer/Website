@@ -1,6 +1,6 @@
 @font-face{font-family:DM;src:url(fonts/DMSans_400Regular.ttf);font-display:swap}
 @font-face{font-family:DM;src:url(fonts/DMSans_700Bold.ttf);font-weight:700;font-display:swap}
-:root{--orange:#ff914e;--night:#100b1e;--line:#ffffff30;color-scheme:dark;scroll-behavior:smooth}
+:root{--orange:#ff914e;--night:#080611;--line:#ffffff30;color-scheme:dark;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--night);color:#f8f9ff;font:16px DM,sans-serif}
 a,button{color:inherit;text-decoration:none}
@@ -11,11 +11,11 @@ img{display:block;width:100%}
 .skip{position:absolute;top:-80px;z-index:8;background:var(--night);padding:12px}
 .skip:focus{top:0}
 :root{--bar:75px;--gap:clamp(16px,1.67vw,26px);--clear:calc(var(--bar) + var(--gap) + 10px)}
-.intro{isolation:isolate;position:relative;overflow:hidden;padding:calc(var(--bar) + var(--gap)) 0 30px;background:linear-gradient(transparent 60%,var(--night) 98%),radial-gradient(ellipse at 50% 35%,#573686,#281945 55%,#100b21)}
+.intro{isolation:isolate;position:relative;overflow:hidden;padding:calc(var(--bar) + var(--gap)) 0 30px;background:linear-gradient(transparent 60%,var(--night) 98%),radial-gradient(ellipse at 50% 35%,#342053,#160e28 55%,#080612)}
 .intro:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffffff0e 1px,transparent 1px),linear-gradient(#ffffff0e 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(black,transparent)}
 header,footer,nav,.tabs,dialog div{display:flex;align-items:center;justify-content:space-between}
 header,#about,footer{width:min(87%,1280px);margin:auto}
-header{position:fixed;inset:var(--gap) 0 auto;z-index:5;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:0 20px 0 13px;height:var(--bar);border-radius:50px;background:linear-gradient(110deg,#100924e6,#32204edb);border:1px solid var(--line);box-shadow:0 8px 30px #0a051950}
+header{position:fixed;inset:var(--gap) 0 auto;z-index:5;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:0 20px 0 13px;height:var(--bar);border-radius:50px;background:linear-gradient(110deg,#090614ed,#201434e6);border:1px solid var(--line);box-shadow:0 8px 30px #0a051950}
 nav{gap:42px}
 nav a:hover,footer a:hover,.text,small{color:var(--orange)}
 .preview,.cta{display:inline-flex;gap:18px;align-items:center;border-radius:40px;padding:12px 22px;background:#f4f8ff;color:#241438}
@@ -45,7 +45,7 @@ main p{margin-bottom:22px}
 .note,footer{font-size:15px}
 footer{padding:38px 0;gap:25px}
 footer p{margin-right:auto}
-dialog{width:min(95vw,146vh,1550px);background:#1b132e;border:1px solid var(--line);border-radius:18px;padding:0 14px}
+dialog{width:min(95vw,146vh,1550px);background:#100b1c;border:1px solid var(--line);border-radius:18px;padding:0 14px}
 dialog::backdrop{background:#090519ed}
 dialog button,.toggle{font-size:26px;width:46px;height:46px}
 dialog img{max-height:68dvh;object-fit:contain;cursor:zoom-in}
@@ -66,7 +66,7 @@ h2{margin-bottom:24px}
 :root{--bar:58px;--gap:12px}
 header{padding:0 8px}
 .toggle{display:block;font-size:19px;width:38px}
-nav{display:none;position:absolute;top:66px;left:0;right:0;border-radius:20px;background:#201435;padding:22px;border:1px solid var(--line)}
+nav{display:none;position:absolute;top:66px;left:0;right:0;border-radius:20px;background:#130d22;padding:22px;border:1px solid var(--line)}
 nav.visible{display:flex;flex-wrap:wrap;justify-content:space-around}
 header .brand{width:min(39vw,170px);height:52px}
 .preview{font-size:13px;padding:10px 13px;gap:5px;margin-left:auto}
@@ -126,9 +126,9 @@ dialog .brand{width:135px}
 }
 
 /* Product tour. Normal document flow remains available without motion. */
-#workflows{overflow-x:clip;background:radial-gradient(ellipse at top,#342454,transparent 32%),var(--night)}
+#workflows{overflow-x:clip;background:radial-gradient(ellipse at top,#211536,transparent 32%),var(--night)}
 .chapter{position:relative}
-.scene{position:relative;background:#130e22;overflow:hidden}
+.scene{position:relative;background:#0c0817;overflow:hidden}
 .story{padding:5vw;max-width:740px}
 .story h2{margin:14px 0 18px}
 .story p{color:#f0eaf9;font-size:clamp(17px,1.38vw,22px);max-width:52ch;line-height:1.48}
@@ -141,7 +141,7 @@ dialog .brand{width:135px}
 .touring .next{bottom:8%}
 .touring .scene:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--orange);transform-origin:left;transform:scaleX(var(--fill,0))}
 @media(max-aspect-ratio:4/3){
- .touring .scene{background:radial-gradient(ellipse at 50% 25%,#573686,#1e1333 57%,#0e091b)}
+ .touring .scene{background:radial-gradient(ellipse at 50% 25%,#342053,#110b20 57%,#080611)}
  .touring .scene:before{background:linear-gradient(transparent 50%,#10091ee8 74%)}
  .touring .story{width:87%;bottom:7%}
  .story h2{font-size:clamp(32px,5.8vw,56px)}
@@ -192,7 +192,7 @@ dialog .brand{width:135px}
 @keyframes windowIn{from{opacity:0;transform:perspective(1200px) translateY(55px) rotateX(16deg) scale(.83)}}
 @keyframes pulseLine{from{box-shadow:0 0 0 0 #ff914e77}70%,to{box-shadow:0 0 0 13px transparent}}
 @media(max-aspect-ratio:4/3){
- .touring .scene{background-image:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),radial-gradient(ellipse at 50% 25%,#573686,#1e1333 57%,#0e091b);background-size:54px 54px,54px 54px,cover}
+ .touring .scene{background-image:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px),radial-gradient(ellipse at 50% 25%,#342053,#110b20 57%,#080611);background-size:54px 54px,54px 54px,cover}
  .touring .story{bottom:auto;top:55%}
  .touring .next{bottom:4%}
 }
@@ -203,7 +203,7 @@ dialog .brand{width:135px}
 #product p{max-width:min(90%,36em)}
 #automation{width:min(87%,1280px);margin:auto;padding:clamp(60px,8vw,115px) 0}
 .generators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.generators a{padding:clamp(20px,3vw,48px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(145deg,#30204b,#171026)}
+.generators a{padding:clamp(20px,3vw,48px);border-radius:24px;border:1px solid var(--line);background:linear-gradient(145deg,#201532,#100b1c)}
 .generators svg{width:100%;display:block;margin:auto;max-height:225px;stroke:#ff9656;stroke-width:1.4;fill:none}
 .generators g{fill:#ff914e14;stroke-width:1}
 .generators h3{font-size:clamp(23px,2.2vw,36px);line-height:1.1;letter-spacing:-.04em;margin:32px 0 16px}
@@ -235,7 +235,7 @@ dialog .brand{width:135px}
  .chapter:nth-child(even) .model{animation-direction:alternate-reverse}
  .active .model path{stroke-dasharray:1;animation:draw 5.4s ease-in-out infinite;animation-delay:var(--lag)}
  .touring .model{transition:translate .15s linear}
- .touring .scene{background-color:#180f2b}
+ .touring .scene{background-color:#0d0919}
 }
 @keyframes generate{
  0%,85%,100%{opacity:.22;transform:translateY(6px)}
