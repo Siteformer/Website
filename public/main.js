@@ -70,9 +70,9 @@ async function transition(button, id) {
   button.append(previous);
   const timing = {duration:950, easing:'cubic-bezier(.22,.7,.22,1)'};
   previous.animate([{opacity:1,transform:startTransform},
-    {opacity:0,transform:'perspective(1000px) translateX(-21%) rotateY(14deg) scale(.9)'}],timing)
+    {opacity:0,transform:'translateX(-3%) scale(.92)'}],timing)
     .onfinish = () => previous.remove();
-  incoming.animate([{transform:'perspective(1200px) translateX(14%) rotateY(-12deg) scale(1.14)'},{}],timing);
+  incoming.animate([{opacity:0,transform:'translateX(3%) scale(.92)'},{}],timing);
 }
 
 function selectView(index) {
@@ -101,7 +101,7 @@ document.addEventListener('visibilitychange', syncMotion);
 new MutationObserver(syncMotion).observe(dialog,{attributes:true,attributeFilter:['open']});
 
 intro.onpointermove = event => {
-  if (reduced.matches || event.pointerType !== 'mouse') return;
+  if (reduced.matches || event.pointerType !== 'mouse' || innerWidth < 761) return;
   stage.style.setProperty('--pan', (event.clientX / innerWidth - .5) * 25 + 'px');
   stage.style.setProperty('--lift', (event.clientY / innerHeight - .5) * 14 + 'px');
 };
