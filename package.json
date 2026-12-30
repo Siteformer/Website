@@ -1,0 +1,11 @@
+{
+  "name": "developa-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Developa Technologies website",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
+  }
+}
