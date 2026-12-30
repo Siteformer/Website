@@ -12,7 +12,7 @@ for (const link of localLinks) {
   if (link.startsWith("#")) {
     if (!ids.has(link.slice(1))) throw new Error("Missing section: " + link);
   } else if (!/^(?:https?:|mailto:|tel:|\/\/)/.test(link)) {
-    await access(resolve(publicDir, link.replace(/^\//, "")));
+    await access(resolve(publicDir, link.split("?")[0].replace(/^\//, "")));
   }
 }
 console.log("Build passed: static HTML, section links and assets validated.");
