@@ -10,11 +10,12 @@ img{display:block;width:100%}
 :focus-visible{outline:3px solid #ffb37b;outline-offset:4px}
 .skip{position:absolute;top:-80px;z-index:8;background:var(--night);padding:12px}
 .skip:focus{top:0}
-.intro{isolation:isolate;position:relative;overflow:hidden;padding:clamp(16px,1.67vw,26px) 0 30px;background:linear-gradient(transparent 60%,var(--night) 98%),radial-gradient(ellipse at 50% 35%,#573686,#281945 55%,#100b21)}
+:root{--bar:75px;--gap:clamp(16px,1.67vw,26px);--clear:calc(var(--bar) + var(--gap) + 10px)}
+.intro{isolation:isolate;position:relative;overflow:hidden;padding:calc(var(--bar) + var(--gap)) 0 30px;background:linear-gradient(transparent 60%,var(--night) 98%),radial-gradient(ellipse at 50% 35%,#573686,#281945 55%,#100b21)}
 .intro:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffffff0e 1px,transparent 1px),linear-gradient(#ffffff0e 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(black,transparent)}
 header,footer,nav,.tabs,dialog div{display:flex;align-items:center;justify-content:space-between}
 header,#about,footer{width:min(87%,1280px);margin:auto}
-header{position:relative;z-index:4;padding:0 20px 0 13px;height:75px;border-radius:50px;background:linear-gradient(110deg,#100924bd,#32204eb5);border:1px solid var(--line);box-shadow:0 8px 30px #0a051928}
+header{position:fixed;inset:var(--gap) 0 auto;z-index:5;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);padding:0 20px 0 13px;height:var(--bar);border-radius:50px;background:linear-gradient(110deg,#100924e6,#32204edb);border:1px solid var(--line);box-shadow:0 8px 30px #0a051950}
 nav{gap:42px}
 nav a:hover,footer a:hover,.text,small{color:var(--orange)}
 .preview,.cta{display:inline-flex;gap:18px;align-items:center;border-radius:40px;padding:12px 22px;background:#f4f8ff;color:#241438}
@@ -51,7 +52,8 @@ dialog img{max-height:68dvh;object-fit:contain;cursor:zoom-in}
 dialog div{min-height:60px;text-align:center}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:950px){
-header{width:94%;height:64px}
+:root{--bar:64px}
+header{width:94%}
 nav{gap:20px}
 .brand{width:160px}
 .stage{width:78vw}
@@ -61,7 +63,8 @@ nav{gap:20px}
 h2{margin-bottom:24px}
 }
 @media(max-width:760px){
-header{padding:0 8px;height:58px}
+:root{--bar:58px;--gap:12px}
+header{padding:0 8px}
 .toggle{display:block;font-size:19px;width:38px}
 nav{display:none;position:absolute;top:66px;left:0;right:0;border-radius:20px;background:#201435;padding:22px;border:1px solid var(--line)}
 nav.visible{display:flex;flex-wrap:wrap;justify-content:space-around}
@@ -123,7 +126,7 @@ dialog .brand{width:135px}
 }
 
 /* Product tour. Normal document flow remains available without motion. */
-#workflows{background:radial-gradient(ellipse at top,#342454,transparent 32%),var(--night)}
+#workflows{overflow-x:clip;background:radial-gradient(ellipse at top,#342454,transparent 32%),var(--night)}
 .chapter{position:relative}
 .scene{position:relative;background:#130e22;overflow:hidden}
 .story{padding:5vw;max-width:740px}
@@ -213,14 +216,14 @@ dialog .brand{width:135px}
 .model{display:block;width:100%;position:relative;cursor:zoom-in}
 .model svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .model path{fill:#ff8d3d20;stroke:#ff913c;stroke-width:1.1;stroke-linejoin:round;opacity:0}
-.touring .model{position:absolute;inset:0;margin:auto;width:min(100%,185dvh);height:max-content;z-index:-2}
+.touring .model{position:absolute;inset:var(--clear) 0 0;margin:auto;width:min(100%,calc((100dvh - var(--clear)) * 1.85));height:max-content;z-index:-2}
 .touring .scene:before{pointer-events:none}
 .touring .story{pointer-events:none}
 .story h2{margin-top:0}
 .story p{margin:0}
 .next:hover{color:var(--orange)}
 @media(max-aspect-ratio:4/3){
- .touring .model{width:min(100%,87dvh);bottom:auto;top:28%;translate:0 -50%}
+ .touring .model{width:min(100%,calc((51dvh - var(--clear)) * 1.85));bottom:auto;top:calc(26% + var(--clear) / 2);translate:0 -50%}
  .touring .story{top:54%;width:88%}
  .touring .story p{max-width:48ch}
 }
@@ -247,3 +250,6 @@ dialog .brand{width:135px}
  from{transform:perspective(160vw) translateX(-1.7%) rotateY(5deg) rotateX(3deg) scale(.915)}
  to{transform:perspective(160vw) translateX(1%) rotateY(-2deg) scale(.966)}
 }
+
+#product,#automation,#about,#workflows:not(.touring) .chapter,main :focus-visible{scroll-margin-top:var(--clear)}
+#workflows:not(.touring){scroll-margin-top:var(--clear)}
