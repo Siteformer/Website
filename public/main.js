@@ -31,7 +31,7 @@ function slide(index) {
 document.querySelectorAll('.open').forEach(button => {
   button.onclick = () => {
     const image = button.querySelector('img') || find('.screen img');
-    slide(views.findIndex(([n]) => n === Number(image.dataset.view || (button.matches('.detail') ? 2 : 9))));
+    slide(views.findIndex(([n]) => n === Number(button.dataset.image || image.dataset.view || 9)));
     dialog.showModal();
   };
 });
@@ -111,11 +111,6 @@ reduced.onchange = () => {
   document.querySelectorAll('.outgoing').forEach(node => node.remove());
 };
 
-document.querySelectorAll('details').forEach(item => {
-  item.ontoggle = () => {
-    if (item.open) transition(find('.detail'), item.dataset.view);
-  };
-});
 const menu = find('.toggle');
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', open);
@@ -133,3 +128,69 @@ document.addEventListener('keydown', event => {
   }
 });
 find('#year').textContent = new Date().getFullYear();
+
+// Native scrolling drives the scale and depth. Reading backwards reverses the sequence.
+const tour = find('#workflows');
+const chapters = [...tour.querySelectorAll('.chapter')].map(article => ({
+  article, scene:article.querySelector('.scene'),
+  lines:[...article.querySelector('.story').children]
+}));
+const clamp = value => Math.max(0, Math.min(1,value));
+let queued = false;
+function drawTour(){
+  queued = false;
+  if (!tour.classList.contains('touring')) return;
+  const bounds = chapters.map(({article}) => article.getBoundingClientRect());
+  const height = bounds[0].height;
+  const steps = bounds.map(rect => clamp(1 - rect.top / height));
+  chapters.forEach(({article,scene,lines},i) => {
+    const progress = steps[i];
+    const next = steps[i+1] || 0;
+    article.inert = next > .92;
+    if (progress === 0 || next === 1) return;
+    const rise = 1 - progress;
+    scene.style.transform = 'rotateX(' + rise*15 + 'deg) scale(' + (1 - .36*rise - .055*next) + ')';
+    scene.style.borderRadius = (rise*48) + 'px';
+    scene.style.setProperty('--offset', (rise * 50) + '%');
+    scene.style.setProperty('--fill', (i + progress) / chapters.length);
+    lines.forEach((line,n) => {
+      const enter = clamp((progress - .28 - n*.1) / .4);
+      line.style.opacity = enter;
+      line.style.transform = 'translateY(' + (1-enter)*60 + 'px)';
+    });
+  });
+}
+function queueTour(){
+  if (!queued) { queued=true; requestAnimationFrame(drawTour); }
+}
+function configureTour(){
+  tour.classList.toggle("touring", !reduced.matches && innerHeight >= 580);
+  const enoughSpace = innerHeight >= 580 && chapters.every(({article})=>{
+    const copy=article.querySelector('.story');
+    return copy.scrollHeight < innerHeight * (innerWidth/innerHeight <= 4/3 ? .46 : .8);
+  });
+  tour.classList.toggle('touring', !reduced.matches && enoughSpace);
+  if (!tour.classList.contains('touring')){
+    chapters.forEach(({article,scene,lines})=>{
+      article.inert=false;
+      [scene,...lines].forEach(node=>node.removeAttribute('style'));
+    });
+  }
+  queueTour();
+}
+window.addEventListener('scroll',queueTour,{passive:true});
+window.addEventListener('resize',configureTour);
+reduced.addEventListener('change',configureTour);
+document.fonts.ready.then(configureTour);
+configureTour();
+
+if(!reduced.matches){
+  const reveals = new IntersectionObserver(entries=>{
+    for (const entry of entries) if(entry.isIntersecting){
+      reveals.unobserve(entry.target);
+      if(!reduced.matches)entry.target.animate([{opacity:0,transform:'translateY(28px)'},{}],
+        {duration:650,delay:entry.target.matches(':last-child')?120:0,fill:'backwards',easing:'ease-out'});
+    }
+  });
+  document.querySelectorAll('#about>div,footer>*').forEach(node=>reveals.observe(node));
+}

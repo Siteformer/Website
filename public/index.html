@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#180f2e">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="brand.css">
-  <link rel="stylesheet" href="styles.css?v=fit2">
-  <script defer src="main.js?v=full3"></script>
+  <link rel="stylesheet" href="styles.css?v=tour1">
+  <script defer src="main.js?v=tour1"></script>
 </head>
 <body id="top">
 <a class="skip" href="#product">Skip to product</a>
@@ -37,30 +37,72 @@
   </section>
 </div>
 <main>
-  <section id="workflows">
-    <small>Workflows</small>
-    <h2>From site layout to feasibility.</h2>
-    <div class="split">
-      <div class="choices">
-        <details open name="workflow" data-view="2">
-          <summary>Plan site access</summary>
-          <p>Lay out roads, driveways and parking around the warehouse. Check how vehicles approach the loading bays.</p>
-        </details>
-        <details name="workflow" data-view="3">
-          <summary>Detail the building</summary>
-          <p>Place doors and roller shutters, then inspect the widths of the precast panels around each opening in SmartWalls.</p>
-        </details>
-        <details name="workflow" data-view="7">
-          <summary>Compare layouts</summary>
-          <p>See how a change to the warehouse footprint affects floor area, site coverage and parking across two schemes.</p>
-        </details>
-        <details name="workflow" data-view="8">
-          <summary>Review costs</summary>
-          <p>Inspect measured quantities for items such as paving and kerbs. Check which rates are missing before relying on an estimate.</p>
-        </details>
+  <section id="workflows" aria-label="Product workflows">
+    <article class="chapter" id="view-1">
+      <div class="scene">
+        <span class="folio" aria-hidden="true">01</span>
+        <img src="images/2.png?v=full3" alt="Road markings and kerb returns at a warehouse driveway" loading="lazy">
+        <div class="story">
+          <small>01 &nbsp; / &nbsp; Site access</small>
+          <h2>Follow the driveway in.</h2>
+          <p>Trace the turn from the street to the warehouse. Check how the driveway meets the kerb and where vehicles enter the site.</p>
+          <button class="open" data-image="2">Full screenshot ↗</button>
+        </div>
+        <a class="next" href="#view-2" aria-label="Next workflow: Building design">↓</a>
       </div>
-      <button class="detail open" aria-label="Enlarge workflow screenshot"><img src="images/2.png?v=full3" loading="lazy" alt="Road and driveway in Developa"><span>↗</span></button>
-    </div>
+    </article>
+    <article class="chapter" id="view-2">
+      <div class="scene">
+        <span class="folio" aria-hidden="true">02</span>
+        <img src="images/3.png?v=full3" alt="Warehouse openings and precast panel dimensions" loading="lazy">
+        <div class="story">
+          <small>02 &nbsp; / &nbsp; Building design</small>
+          <h2>Make room for deliveries.</h2>
+          <p>Position roller doors along the loading apron. Read the dimensions above each opening to see how much wall remains between bays.</p>
+          <button class="open" data-image="3">Full screenshot ↗</button>
+        </div>
+        <a class="next" href="#view-3" aria-label="Next workflow: SmartWalls">↓</a>
+      </div>
+    </article>
+    <article class="chapter" id="view-3">
+      <div class="scene">
+        <span class="folio" aria-hidden="true">03</span>
+        <img src="images/1.png?v=full3" alt="SmartWalls elevation, panel weights and 3D previews" loading="lazy">
+        <div class="story">
+          <small>03 &nbsp; / &nbsp; SmartWalls</small>
+          <h2>Check every panel.</h2>
+          <p>Review panel widths in elevation and see the heaviest panel in the summary. Adjust the target width and check how the joints line up.</p>
+          <button class="open" data-image="1">Full screenshot ↗</button>
+        </div>
+        <a class="next" href="#view-4" aria-label="Next workflow: Scenarios">↓</a>
+      </div>
+    </article>
+    <article class="chapter" id="view-4">
+      <div class="scene">
+        <span class="folio" aria-hidden="true">04</span>
+        <img src="images/7.png?v=full3" alt="Two alternative warehouse layouts and their area schedules" loading="lazy">
+        <div class="story">
+          <small>04 &nbsp; / &nbsp; Scenarios</small>
+          <h2>Compare two footprints.</h2>
+          <p>This larger warehouse adds 369 m² of floor area. Compare the two layouts side by side to see what changes in the yard.</p>
+          <button class="open" data-image="7">Full screenshot ↗</button>
+        </div>
+        <a class="next" href="#view-5" aria-label="Next workflow: Feasibility">↓</a>
+      </div>
+    </article>
+    <article class="chapter" id="view-5">
+      <div class="scene">
+        <span class="folio" aria-hidden="true">05</span>
+        <img src="images/8.png?v=full3" alt="Measured site quantities and itemised cost breakdown" loading="lazy">
+        <div class="story">
+          <small>05 &nbsp; / &nbsp; Feasibility</small>
+          <h2>See what needs a price.</h2>
+          <p>Follow quantities from the model into the cost breakdown. Review parking surfaces, kerbs and bay markings to find missing rates before relying on the estimate.</p>
+          <button class="open" data-image="8">Full screenshot ↗</button>
+        </div>
+        <a class="next" href="#about" aria-label="About Developa">↓</a>
+      </div>
+    </article>
   </section>
   <section id="about" class="split">
     <div><small>About Developa Technologies</small><h2>Designed for Australian industrial sites.</h2></div>
