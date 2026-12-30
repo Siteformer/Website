@@ -15,4 +15,14 @@ for (const link of localLinks) {
     await access(resolve(publicDir, link.split("?")[0].replace(/^\//, "")));
   }
 }
-console.log("Build passed: static HTML, section links and assets validated.");
+
+// A partially uploaded PNG can still display its first rows in a browser.
+const pngEnd = Buffer.from("0000000049454e44ae426082", "hex");
+for (let n = 1; n <= 9; n++) {
+  const path = "images/" + n + ".png";
+  const bytes = await readFile(resolve(publicDir, path));
+  if (!bytes.subarray(-pngEnd.length).equals(pngEnd)) {
+    throw new Error("Incomplete PNG: " + path);
+  }
+}
+console.log("Build passed: HTML, links, assets and screenshot endings validated.");

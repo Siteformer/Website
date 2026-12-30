@@ -16,7 +16,7 @@ let current = 0;
 function show(image, id) {
   const [number, label] = views.find(([n]) => n === Number(id));
   image.alt = label;
-  image.src = 'images/' + number + '.png';
+  image.src = 'images/' + number + '.png?v=full3';
   image.dataset.view = number;
 }
 
