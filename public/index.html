@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Developa 3D | Industrial site design and feasibility</title>
-  <meta name="description" content="Preview Developa 3D for industrial site layouts, warehouse design and early feasibility in Australia.">
+  <title>Developa 3D | Industrial design automation and feasibility</title>
+  <meta name="description" content="Automate parking layouts and precast panel design, compare warehouse schemes and assess costs in one industrial site model.">
   <meta name="theme-color" content="#180f2e">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="brand.css">
-  <link rel="stylesheet" href="styles.css?v=tour1">
-  <script defer src="main.js?v=tour1"></script>
+  <link rel="stylesheet" href="styles.css?v=flow2">
+  <script defer src="main.js?v=flow2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#product">Skip to product</a>
@@ -17,97 +17,112 @@
   <div class="ground" aria-hidden="true"><i></i></div>
   <header>
     <a href="#top" class="brand" aria-label="Developa 3D home"></a>
-    <nav id="links"><a href="#product">Product</a><a href="#workflows">Workflows</a><a href="#about">About</a></nav>
+    <nav id="links"><a href="#automation">Automation</a><a href="#workflows">Workflows</a><a href="#about">About</a></nav>
     <button class="preview open">Product preview <span>↗</span></button>
     <button class="toggle" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
   </header>
   <section id="product">
-    <h1>Industrial design <b>in 3D.</b></h1>
-    <p>Plan warehouses, parking and access in one 3D model.</p>
+    <h1>Industrial design, <b>automated.</b></h1>
+    <p>Generate optimised parking and precast panel layouts instantly in one site model.</p>
     <div class="stage">
       <button class="screen open" aria-label="Open full product screenshot"><img src="images/9.png?v=full3" alt="Warehouse with parking and an access road"></button>
     </div>
     <div class="tabs" role="group" aria-label="Product views">
-      <button data-view="9" aria-pressed="true">Site planning</button>
-      <button data-view="4">Buildings</button>
-      <button data-view="1">SmartWalls</button>
+      <button data-view="9" aria-pressed="true">Parking</button>
+      <button data-view="4">Openings</button>
+      <button data-view="1">Panels</button>
       <button data-view="8">Feasibility</button>
     </div>
-      <a class="cta" href="#workflows">Explore Developa <span>→</span></a>
+      <a class="cta" href="#automation">Explore automation <span>→</span></a>
   </section>
 </div>
 <main>
+  <section id="automation">
+    <h2>Procedural design tools</h2>
+    <div class="generators">
+      <a href="#view-1">
+        <svg viewBox="0 0 350 170" aria-hidden="true"><g><path style="--i:0" d="M20 16h24v46h-24Z M20 108h24v46h-24Z"/><path style="--i:1" d="M46 16h24v46h-24Z M46 108h24v46h-24Z"/><path style="--i:2" d="M72 16h24v46h-24Z M72 108h24v46h-24Z"/><path style="--i:3" d="M98 16h24v46h-24Z M98 108h24v46h-24Z"/><path style="--i:4" d="M124 16h24v46h-24Z M124 108h24v46h-24Z"/><path style="--i:5" d="M150 16h24v46h-24Z M150 108h24v46h-24Z"/><path style="--i:6" d="M176 16h24v46h-24Z M176 108h24v46h-24Z"/><path style="--i:7" d="M202 16h24v46h-24Z M202 108h24v46h-24Z"/><path style="--i:8" d="M228 16h24v46h-24Z M228 108h24v46h-24Z"/><path style="--i:9" d="M254 16h24v46h-24Z M254 108h24v46h-24Z"/><path style="--i:10" d="M280 16h24v46h-24Z M280 108h24v46h-24Z"/><path style="--i:11" d="M306 16h24v46h-24Z M306 108h24v46h-24Z"/></g><path d="M22 85H327m-12 -7 12 7-12 7"/></svg>
+        <h3>Parking generator <span>↘</span></h3>
+        <p>Optimise parking layouts for your site boundary, bay dimensions and aisle widths. Check the generated layout against project requirements and applicable Australian Standards, then adjust the settings and regenerate.</p>
+      </a>
+      <a href="#view-2">
+        <svg viewBox="0 0 350 170" aria-hidden="true"><g><path style="--i:0" d="M15 60 l32 -4 V144H15Z"/><path style="--i:1" d="M47 56 l32 -4 V144H47Z"/><path style="--i:2" d="M79 52 l32 -4 V144H79Z"/><path style="--i:3" d="M111 48 l32 -4 V144H111Z"/><path style="--i:4" d="M143 44 l32 -4 V144H143Z"/><path style="--i:5" d="M175 40 l32 4 V144H175Z"/><path style="--i:6" d="M207 44 l32 4 V144H207Z"/><path style="--i:7" d="M239 48 l32 4 V144H239Z"/><path style="--i:8" d="M271 52 l32 4 V144H271Z"/><path style="--i:9" d="M303 56 l32 4 V144H303Z"/></g><path d="M80 144V86h62v58M208 144V86h62v58" fill="#221636"/></svg>
+        <h3>SmartWalls panel generator <span>↘</span></h3>
+        <p>SmartWalls optimises wall layouts to streamline precast panel generation and help keep designs cost-effective and buildable. It generates joints around openings, groups similar panel widths and estimates panel weights.</p>
+      </a>
+    </div>
+  </section>
   <section id="workflows" aria-label="Product workflows">
     <article class="chapter" id="view-1">
       <div class="scene">
-        <span class="folio" aria-hidden="true">01</span>
-        <img src="images/2.png?v=full3" alt="Road markings and kerb returns at a warehouse driveway" loading="lazy">
+        <button class="model open" data-image="9" aria-label="Enlarge warehouse parking rows and circulation routes">
+          <img src="images/9.png?v=full3" alt="Warehouse parking rows and circulation routes" loading="lazy">
+          <svg viewBox="0 0 640 345" aria-hidden="true"></svg>
+        </button>
         <div class="story">
-          <small>01 &nbsp; / &nbsp; Site access</small>
-          <h2>Follow the driveway in.</h2>
-          <p>Trace the turn from the street to the warehouse. Check how the driveway meets the kerb and where vehicles enter the site.</p>
-          <button class="open" data-image="2">Full screenshot ↗</button>
+          <h2>Parking layout optimisation</h2>
+          <p>Generate parking rows within the site boundary. Check bay spacing, aisle widths and capacity against your requirements as the design changes.</p>
         </div>
-        <a class="next" href="#view-2" aria-label="Next workflow: Building design">↓</a>
+        <a class="next" href="#view-2" aria-label="Precast panel optimisation">↓</a>
       </div>
     </article>
     <article class="chapter" id="view-2">
       <div class="scene">
-        <span class="folio" aria-hidden="true">02</span>
-        <img src="images/3.png?v=full3" alt="Warehouse openings and precast panel dimensions" loading="lazy">
+        <button class="model open" data-image="1" aria-label="Enlarge precast elevation with optimised panel joints">
+          <img src="images/1.png?v=full3" alt="Precast elevation with optimised panel joints" loading="lazy">
+          <svg viewBox="0 0 640 345" aria-hidden="true"></svg>
+        </button>
         <div class="story">
-          <small>02 &nbsp; / &nbsp; Building design</small>
-          <h2>Make room for deliveries.</h2>
-          <p>Position roller doors along the loading apron. Read the dimensions above each opening to see how much wall remains between bays.</p>
-          <button class="open" data-image="3">Full screenshot ↗</button>
+          <h2>Precast panel optimisation</h2>
+          <p>Set width and weight limits. SmartWalls generates the panel layout and highlights the heaviest panel so you can refine the design before fabrication.</p>
         </div>
-        <a class="next" href="#view-3" aria-label="Next workflow: SmartWalls">↓</a>
+        <a class="next" href="#view-3" aria-label="Door and panel coordination">↓</a>
       </div>
     </article>
     <article class="chapter" id="view-3">
       <div class="scene">
-        <span class="folio" aria-hidden="true">03</span>
-        <img src="images/1.png?v=full3" alt="SmartWalls elevation, panel weights and 3D previews" loading="lazy">
+        <button class="model open" data-image="3" aria-label="Enlarge panel joints and door openings on a warehouse">
+          <img src="images/3.png?v=full3" alt="Panel joints and door openings on a warehouse" loading="lazy">
+          <svg viewBox="0 0 640 345" aria-hidden="true"></svg>
+        </button>
         <div class="story">
-          <small>03 &nbsp; / &nbsp; SmartWalls</small>
-          <h2>Check every panel.</h2>
-          <p>Review panel widths in elevation and see the heaviest panel in the summary. Adjust the target width and check how the joints line up.</p>
-          <button class="open" data-image="1">Full screenshot ↗</button>
+          <h2>Door and panel coordination</h2>
+          <p>Place a roller door in the model and see how the surrounding panels adjust. Check joint positions and opening clearances directly on the façade.</p>
         </div>
-        <a class="next" href="#view-4" aria-label="Next workflow: Scenarios">↓</a>
+        <a class="next" href="#view-4" aria-label="Design option comparison">↓</a>
       </div>
     </article>
     <article class="chapter" id="view-4">
       <div class="scene">
-        <span class="folio" aria-hidden="true">04</span>
-        <img src="images/7.png?v=full3" alt="Two alternative warehouse layouts and their area schedules" loading="lazy">
+        <button class="model open" data-image="7" aria-label="Enlarge alternative site layouts and their area schedules">
+          <img src="images/7.png?v=full3" alt="Alternative site layouts and their area schedules" loading="lazy">
+          <svg viewBox="0 0 640 345" aria-hidden="true"></svg>
+        </button>
         <div class="story">
-          <small>04 &nbsp; / &nbsp; Scenarios</small>
-          <h2>Compare two footprints.</h2>
-          <p>This larger warehouse adds 369 m² of floor area. Compare the two layouts side by side to see what changes in the yard.</p>
-          <button class="open" data-image="7">Full screenshot ↗</button>
+          <h2>Design option comparison</h2>
+          <p>Compare warehouse footprints side by side. See how each option affects floor area, site coverage and parking capacity.</p>
         </div>
-        <a class="next" href="#view-5" aria-label="Next workflow: Feasibility">↓</a>
+        <a class="next" href="#view-5" aria-label="Model-based cost estimation">↓</a>
       </div>
     </article>
     <article class="chapter" id="view-5">
       <div class="scene">
-        <span class="folio" aria-hidden="true">05</span>
-        <img src="images/8.png?v=full3" alt="Measured site quantities and itemised cost breakdown" loading="lazy">
+        <button class="model open" data-image="8" aria-label="Enlarge quantities and rates for the modelled site">
+          <img src="images/8.png?v=full3" alt="Quantities and rates for the modelled site" loading="lazy">
+          <svg viewBox="0 0 640 345" aria-hidden="true"></svg>
+        </button>
         <div class="story">
-          <small>05 &nbsp; / &nbsp; Feasibility</small>
-          <h2>See what needs a price.</h2>
-          <p>Follow quantities from the model into the cost breakdown. Review parking surfaces, kerbs and bay markings to find missing rates before relying on the estimate.</p>
-          <button class="open" data-image="8">Full screenshot ↗</button>
+          <h2>Model-based cost estimation</h2>
+          <p>Use measured areas, kerb lengths and bay counts from the layout to build an estimate. Identify missing rates before comparing costs.</p>
         </div>
         <a class="next" href="#about" aria-label="About Developa">↓</a>
       </div>
     </article>
   </section>
   <section id="about" class="split">
-    <div><small>About Developa Technologies</small><h2>Designed for Australian industrial sites.</h2></div>
-    <div><p>We’re building Developa 3D for teams assessing warehouse projects. A wider driveway can cost parking spaces. A larger warehouse can leave less room for trucks. Developa brings those decisions into the same model.</p>
-    <p class="note">Developa 3D is in development. These screenshots show a working version. Features may change before release.</p>
+    <div><small>Developa Technologies</small><h2>Industrial feasibility for Australian sites</h2></div>
+    <div><p>Developa brings site planning, warehouse design and cost estimation into one workflow. Change the building footprint, regenerate the parking layout and compare the resulting quantities in the same model.</p>
+    <p class="note">Developa 3D is in development. Features may change before release.</p>
     <button class="open text">View product preview ↗</button></div>
   </section>
 </main>
@@ -119,7 +134,7 @@
 <dialog aria-label="Developa 3D product preview">
   <div><span class="brand" role="img" aria-label="Developa 3D"></span><button aria-label="Close" id="close">×</button></div>
   <a target="_blank" rel="noopener" id="original" aria-label="Open original screenshot in new tab"><img alt=""></a>
-  <div><button aria-label="Previous image" id="prev">←</button><span aria-live="polite" id="caption"></span><button aria-label="Next image" id="next">→</button></div>
+  <div><button aria-label="Previous image" id="prev">←</button><button aria-label="Next image" id="next">→</button></div>
 </dialog>
 </body>
 </html>

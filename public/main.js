@@ -22,10 +22,9 @@ function show(image, id) {
 
 function slide(index) {
   current = (index + views.length) % views.length;
-  const [number, label] = views[current];
+  const [number] = views[current];
   show(find('dialog img'), number);
   find('#original').href = find('dialog img').src;
-  find('#caption').textContent = (current + 1) + ' / ' + views.length + ' · ' + label;
 }
 
 document.querySelectorAll('.open').forEach(button => {
@@ -131,6 +130,34 @@ find('#year').textContent = new Date().getFullYear();
 
 // Native scrolling drives the scale and depth. Reading backwards reverses the sequence.
 const tour = find('#workflows');
+// Overlay geometry uses the same 640 x 345 reference plane as the screenshots.
+const paths = {
+  9: [
+    'M218 294L345 225Q357 219 361 205L399 110',
+    ...Array.from({length:22}, (_,i)=>{
+      const x=205+4.9*i, y=238-2.2*i;
+      return 'M'+x+' '+y+'l-9 -10 4.9 -2.2 9 10Z';
+    }),
+    'M221 95L266 83 371 124 354 154Z'
+  ],
+  1: Array.from({length:14},(_,i)=>{
+    const x=55.5+i*30.8, y=82+Math.abs(7-i)*1.65;
+    return 'M'+x+' '+y+'l30.8 '+(i<7?-1.65:1.65)+'V221H'+x+'Z';
+  }),
+  3:['M109 93L502 176','M209 134L238 141 246 184 215 174Z','M323 189L332 191 333 211 324 207Z','M376 174L429 186 424 238 374 223Z'],
+  7:['M28 115L207 65 250 99 71 149Z','M345 115L481 78 524 111 387 149Z','M481 78L500 88 523 81 565 122 524 134 524 111Z'],
+  8:['M81 188L252 165 272 187 215 217 74 238Z','M82 244L226 224 369 148','M405 222H536V295H405Z']
+};
+for (const model of document.querySelectorAll('.model')){
+  const items=paths[model.dataset.image];
+  items.forEach((d,index)=>{
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d);
+    path.setAttribute('pathLength','1');
+    path.style.setProperty('--lag', (index/items.length*1.6)+'s');
+    model.querySelector('svg').append(path);
+  });
+}
 const chapters = [...tour.querySelectorAll('.chapter')].map(article => ({
   article, scene:article.querySelector('.scene'),
   lines:[...article.querySelector('.story').children]
@@ -147,16 +174,17 @@ function drawTour(){
     const progress = steps[i];
     const next = steps[i+1] || 0;
     article.inert = next > .92;
+    article.classList.toggle("active", progress > .1 && next < .96);
     if (progress === 0 || next === 1) return;
     const rise = 1 - progress;
     scene.style.transform = 'rotateX(' + rise*15 + 'deg) scale(' + (1 - .36*rise - .055*next) + ')';
     scene.style.borderRadius = (rise*48) + 'px';
-    scene.style.setProperty('--offset', (rise * 50) + '%');
+    scene.style.rotate = "y " + ((i%2 ? -1 : 1) * (rise*13-next*9)) + "deg";
     scene.style.setProperty('--fill', (i + progress) / chapters.length);
     lines.forEach((line,n) => {
       const enter = clamp((progress - .28 - n*.1) / .4);
       line.style.opacity = enter;
-      line.style.transform = 'translateY(' + (1-enter)*60 + 'px)';
+      line.style.transform = "translate(" + ((i%2 ? 1 : -1)*(1-enter)*70) + "px," + ((1-enter)*60-next*85) + "px)";
     });
   });
 }
@@ -172,7 +200,7 @@ function configureTour(){
   tour.classList.toggle('touring', !reduced.matches && enoughSpace);
   if (!tour.classList.contains('touring')){
     chapters.forEach(({article,scene,lines})=>{
-      article.inert=false;
+      article.inert=false; article.classList.remove("active");
       [scene,...lines].forEach(node=>node.removeAttribute('style'));
     });
   }
@@ -192,5 +220,5 @@ if(!reduced.matches){
         {duration:650,delay:entry.target.matches(':last-child')?120:0,fill:'backwards',easing:'ease-out'});
     }
   });
-  document.querySelectorAll('#about>div,footer>*').forEach(node=>reveals.observe(node));
+  document.querySelectorAll('.generators a,#automation h2,#about>div,footer>*').forEach(node=>reveals.observe(node));
 }
