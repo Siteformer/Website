@@ -217,9 +217,11 @@ dialog .brand{width:135px}
 .model svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .model path{fill:#ff8d3d20;stroke:#ff913c;stroke-width:1.1;stroke-linejoin:round;opacity:0}
 .model{-webkit-appearance:none;appearance:none;border-radius:0;line-height:0}
-.touring .model{position:absolute;left:0;top:var(--clear);width:100%;height:calc(100% - var(--clear));z-index:0;transform-origin:center}
+.touring .model{position:absolute;left:50%;top:50%;translate:-50% -50%;
+ width:max(100%,185.51dvh);height:max(100%,53.91vw);
+ scale:1.16;z-index:0;transform-origin:center}
 .touring .model img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.touring .scene:before{z-index:1}
+.touring .scene:before{z-index:1;background:linear-gradient(180deg,#09041688,transparent 24%,transparent 41%,#0a051ac9 78%,#090418f5),radial-gradient(ellipse at bottom left,#100822 3%,#100822ba 32%,transparent 69%)}
 .touring .story,.touring .next,.touring .scene:after{z-index:2}
 .touring .scene:before{pointer-events:none}
 .touring .story{pointer-events:none}
@@ -227,8 +229,15 @@ dialog .brand{width:135px}
 .story p{margin:0}
 .next:hover{color:var(--orange)}
 @media(max-aspect-ratio:4/3){
- .touring .model{height:calc(52% - var(--clear))}
- .touring .story{top:54%;width:88%}
+ /* Centre each portrait crop on the relevant feature. */
+ .touring .model{left:calc(50% + (185.51dvh - 100vw) * var(--focus,0))}
+ #view-1{--focus:.06}
+ #view-2{--focus:.07}
+ #view-3{--focus:-.12}
+ #view-4{--focus:.27}
+ #view-5{--focus:-.29}
+ .touring .scene:before{background:linear-gradient(#0a041994,transparent 23%,#0c061b18 34%,#0d071dab 49%,#0d071df2 76%,#090416fa)}
+ .touring .story{top:auto;bottom:max(86px,13%);width:88%}
  .touring .story p{max-width:48ch}
 }
 @media(prefers-reduced-motion:no-preference){
