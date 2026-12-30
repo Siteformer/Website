@@ -10,4 +10,4 @@ This repository is the standalone Developa Technologies marketing website. It is
 - The temporary brand mark and conceptual site drawing can be replaced when approved brand assets or genuine product screenshots are supplied.
 - Keep the Worker name developa-tech and the public assets directory unless the deployment configuration changes deliberately.
 - Run npm run build (or node scripts/build.mjs) before committing, and visually review mobile and desktop layouts if possible.
-- Obtain the owner's explicit approval before changing GitHub branches/files/commits or opening pull requests.
+- The owner authorises requested website changes directly on main after validation. Preserve unrelated work.

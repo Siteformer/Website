@@ -1,0 +1,9 @@
+/* Swap the file names here, or replace the transparent PNGs in brand/. */
+:root {
+  --header-logo: url("brand/Developa-3D-Horizontal-Shadow.png");
+  --preview-logo: url("brand/Developa-3D-Stacked-Shadow.png");
+  --company-logo: url("brand/Developa-Parent.png");
+}
+.brand {display:block; background:var(--header-logo) center/contain no-repeat; width:200px;height:60px;}
+dialog .brand {background-image:var(--preview-logo)}
+footer .brand {background-image:var(--company-logo);margin-left:-15px}
