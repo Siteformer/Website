@@ -168,23 +168,23 @@ function drawTour(){
   queued = false;
   if (!tour.classList.contains('touring')) return;
   const bounds = chapters.map(({article}) => article.getBoundingClientRect());
-  const height = bounds[0].height;
-  const steps = bounds.map(rect => clamp(1 - rect.top / height));
+  const height = chapters[0].scene.offsetHeight;
+  if (!height) return;
   chapters.forEach(({article,scene,lines},i) => {
-    const progress = steps[i];
-    const next = steps[i+1] || 0;
-    article.inert = next > .92;
-    article.classList.toggle("active", progress > .1 && next < .96);
-    if (progress === 0 || next === 1) return;
-    const rise = 1 - progress;
-    scene.style.transform = 'rotateX(' + rise*15 + 'deg) scale(' + (1 - .36*rise - .055*next) + ')';
-    scene.style.borderRadius = (rise*48) + 'px';
-    scene.style.rotate = "y " + ((i%2 ? -1 : 1) * (rise*13-next*9)) + "deg";
+    const rect = bounds[i];
+    const visible = rect.bottom > 0 && rect.top < height;
+    article.classList.toggle('active',visible);
+    if (!visible) return;
+    const progress = clamp(1 - rect.top / height);
+    const exit = clamp(1 - rect.bottom / height);
+    const rise = (1 - progress) ** 2;
+    scene.style.setProperty('--rise', (rise*42 - exit*12) + '%');
+    scene.style.setProperty('--zoom', 1 - .33*rise - .08*exit);
     scene.style.setProperty('--fill', (i + progress) / chapters.length);
     lines.forEach((line,n) => {
-      const enter = clamp((progress - .28 - n*.1) / .4);
+      const enter = clamp((progress - .36 - n*.09) / .38);
       line.style.opacity = enter;
-      line.style.transform = "translate(" + ((i%2 ? 1 : -1)*(1-enter)*70) + "px," + ((1-enter)*60-next*85) + "px)";
+      line.style.transform = 'translateY(' + ((1-enter)*48 - exit*28) + 'px)';
     });
   });
 }
@@ -193,9 +193,10 @@ function queueTour(){
 }
 function configureTour(){
   tour.classList.toggle("touring", !reduced.matches && innerHeight >= 580);
+  const height = chapters[0].scene.offsetHeight;
   const enoughSpace = innerHeight >= 580 && chapters.every(({article})=>{
     const copy=article.querySelector('.story');
-    return copy.scrollHeight < innerHeight * (innerWidth/innerHeight <= 4/3 ? .46 : .8);
+    return copy.scrollHeight < height * (matchMedia('(max-aspect-ratio: 4/3)').matches ? .46 : .8);
   });
   tour.classList.toggle('touring', !reduced.matches && enoughSpace);
   if (!tour.classList.contains('touring')){
