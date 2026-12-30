@@ -253,3 +253,17 @@ dialog .brand{width:135px}
 
 #product,#automation,#about,#workflows:not(.touring) .chapter,main :focus-visible{scroll-margin-top:var(--clear)}
 #workflows:not(.touring){scroll-margin-top:var(--clear)}
+
+/* Soft shadows for type and raised surfaces. */
+:root {
+  --type-shadow: 0 1px 3px rgb(4 1 12 / 45%);
+  --surface-shadow: 0 2px 5px rgb(2 0 9 / 22%), 0 10px 26px rgb(2 0 9 / 24%);
+}
+h1, h2, h3 { text-shadow: 0 2px 4px #04011066, 0 5px 15px #04011040; }
+p, small, nav a, button, footer a, .cta, .next { text-shadow: var(--type-shadow); }
+.preview { text-shadow: none; box-shadow: var(--surface-shadow); }
+.generators a, nav.visible, dialog { box-shadow: var(--surface-shadow); }
+.model, .generators svg { filter: drop-shadow(0 4px 8px #03000d47); }
+@media (forced-colors: active) {
+  .model, .generators svg { filter: none; }
+}
