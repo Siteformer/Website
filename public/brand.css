@@ -1,9 +1,22 @@
-/* Swap the file names here, or replace the transparent PNGs in brand/. */
+/* One transparent wordmark. Override any role here for a separate lockup. */
 :root {
-  --header-logo: url("brand/Developa-3D-Horizontal-Shadow.png");
-  --preview-logo: url("brand/Developa-3D-Stacked-Shadow.png");
-  --company-logo: url("brand/Developa-Parent.png");
+  --wordmark: url("brand/Developa-Rounded.png");
+  --header-logo: var(--wordmark);
+  --preview-logo: var(--wordmark);
+  --company-logo: var(--wordmark);
 }
-.brand {display:block; background:var(--header-logo) center/contain no-repeat; width:200px;height:60px;}
+.brand {
+  display:block; position:relative; container-type:inline-size;
+  background:var(--header-logo) center/100% auto no-repeat;
+  width:200px; height:60px;
+}
+.brand::after {
+  content:"3d"; position:absolute; left:92%; top:calc(50% + 1.1cqw);
+  color:#f8f8ff; font:400 5.8cqw/1 DM,sans-serif;
+  letter-spacing:-.06em; text-shadow:0 1px 2px #08041499;
+}
+header .brand {margin-right:5px}
 dialog .brand {background-image:var(--preview-logo)}
+dialog .brand::after {left:auto;right:9%;top:calc(50% + 4.5cqw)}
 footer .brand {background-image:var(--company-logo);margin-left:-15px}
+footer .brand::after {content:"®";top:calc(50% - 5cqw);font-size:4.1cqw}
