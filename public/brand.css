@@ -15,9 +15,12 @@
   color:#f8f8ff; font:400 5.8cqw/1 DM,sans-serif;
   letter-spacing:-.06em; text-shadow:0 1px 2px #08041499;
 }
-header .brand {margin-right:5px;background-size:95% auto;background-position:left center}
-header .brand::after {left:87%;top:calc(50% - 2.95cqw);font-size:8.2cqw;letter-spacing:-.045em}
+header .brand {margin-right:5px}
+header .brand::after {top:calc(50% - 1.95cqw);font:700 7.6cqw/1 DM,sans-serif;letter-spacing:-.055em;left:91.4%}
 dialog .brand {background-image:var(--preview-logo)}
 dialog .brand::after {left:auto;right:9.6%;top:calc(50% + 4.5cqw)}
 footer .brand {background-image:var(--company-logo);margin-left:-15px}
 footer .brand::after {content:"®";top:calc(50% - 5cqw);font-size:4.1cqw}
+@supports (text-box:trim-both cap alphabetic) {
+  header .brand::after {text-box:trim-both cap alphabetic;top:auto;bottom:calc(50% - 3.6cqw)}
+}
