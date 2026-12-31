@@ -1,6 +1,6 @@
 /* One transparent wordmark. Override any role here for a separate lockup. */
 :root {
-  --wordmark: url("brand/Developa-Rounded.png");
+  --wordmark: url("brand/Developa-Rounded.png?v=2");
   --header-logo: var(--wordmark);
   --preview-logo: var(--wordmark);
   --company-logo: var(--wordmark);
@@ -11,12 +11,12 @@
   width:200px; height:60px;
 }
 .brand::after {
-  content:"3d"; position:absolute; left:92%; top:calc(50% + 1.1cqw);
+  content:"3d"; position:absolute; left:91.6%; top:calc(50% + 1.1cqw);
   color:#f8f8ff; font:400 5.8cqw/1 DM,sans-serif;
   letter-spacing:-.06em; text-shadow:0 1px 2px #08041499;
 }
 header .brand {margin-right:5px}
 dialog .brand {background-image:var(--preview-logo)}
-dialog .brand::after {left:auto;right:9%;top:calc(50% + 4.5cqw)}
+dialog .brand::after {left:auto;right:9.6%;top:calc(50% + 4.5cqw)}
 footer .brand {background-image:var(--company-logo);margin-left:-15px}
 footer .brand::after {content:"®";top:calc(50% - 5cqw);font-size:4.1cqw}

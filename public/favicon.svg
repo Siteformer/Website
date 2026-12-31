@@ -1,8 +1,8 @@
 <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
   <rect width="36" height="36" rx="8" fill="#180f2e"/>
   <g transform="rotate(-13 18 18)" fill="#ff873e">
-    <rect x="5" y="5" width="8" height="24" rx="1.6"/>
-    <path d="M14.5 19V9.6Q14.5 8 16.1 8h4.3Q22 8 22 9.6V19ZM14.5 21H22v8.4q0 1.6-1.6 1.6h-4.3q-1.6 0-1.6-1.6Z"/>
-    <rect x="23.5" y="11" width="7.5" height="17" rx="1.6"/>
+    <rect x="5" y="5" width="8" height="24" rx="4"/>
+    <path d="M14.5 19v-7.25a3.75 3.75 0 0 1 7.5 0V19ZM14.5 21H22v6.25a3.75 3.75 0 0 1-7.5 0Z"/>
+    <rect x="23.5" y="11" width="7.5" height="17" rx="4"/>
   </g>
 </svg>
