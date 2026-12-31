@@ -217,9 +217,35 @@ if(!reduced.matches){
     for (const entry of entries) if(entry.isIntersecting){
       reveals.unobserve(entry.target);
       if(!reduced.matches)entry.target.animate([{opacity:0,transform:'translateY(28px)'},{}],
-        {duration:650,delay:entry.target.matches(':last-child')?120:0,fill:'backwards',easing:'ease-out'});
+        {duration:650,delay:entry.target.closest('#signup') ? [...entry.target.parentElement.children].indexOf(entry.target)*85 : entry.target.matches(':last-child')?120:0,fill:'backwards',easing:'ease-out'});
     }
   });
-  document.querySelectorAll('.generators a,#automation h2,#about>div,footer>*').forEach(node=>reveals.observe(node));
+  document.querySelectorAll('.generators a,#automation h2,#about>div,#signup>small,#signup>h2,#signup>p,#signup>form,footer>*').forEach(node=>reveals.observe(node));
 }
 
+const signup = find('#signup form');
+signup.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button = signup.querySelector('button');
+  const status = signup.querySelector('[role=status]');
+  if(button.disabled) return;
+  button.disabled = true;
+  status.textContent = 'Saving your signup…';
+  try {
+    const response = await fetch(signup.action,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(Object.fromEntries(new FormData(signup))),
+      signal:AbortSignal.timeout(12000)
+    });
+    if(response.status === 400){
+      status.textContent = 'Check your email address and try again.';
+      signup.elements.email.focus();
+    } else if(response.status === 204){
+      signup.reset();
+      signup.classList.add('saved');
+      status.textContent = 'You’re on the list. We’ll email you when Developa 3D launches.';
+    } else throw Error();
+  } catch {
+    status.textContent = 'We couldn’t confirm your signup. Please try again.';
+  } finally { button.disabled = false; }
+});

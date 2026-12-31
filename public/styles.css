@@ -280,3 +280,34 @@ p, small, nav a, button, footer a, .cta, .next { text-shadow: var(--type-shadow)
 @media (forced-colors: active) {
   .generators svg { filter: none; }
 }
+
+/* Launch announcement and email signup */
+.release{display:inline-flex;align-items:center;gap:10px;border-radius:32px;padding:7px 15px;margin-bottom:18px;border:1px solid #ff914e55;background:#170d25ad;color:#ffc19a;font-size:14px;box-shadow:0 5px 20px #09031655}
+.release:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.release:hover{border-color:var(--orange)}
+#signup{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(70px,9vw,145px) 6%;scroll-margin-top:var(--clear);background:radial-gradient(ellipse at center,#392057 0%,#1a102ec9 42%,transparent 73%)}
+#signup .ground{opacity:.56;inset:0;mask-image:linear-gradient(transparent,#000 60%,transparent)}
+#signup h2{font-size:clamp(40px,7vw,94px);letter-spacing:-.06em;margin:14px auto}
+#signup>p{font-size:clamp(17px,1.5vw,22px);text-wrap:balance}
+#signup form{max-width:540px;margin:30px auto 0}
+.signup-field{display:flex;padding:6px;border-radius:42px;background:#0e081dee;border:1px solid #d3bcff55;box-shadow:0 12px 40px #07031370}
+.signup-field:focus-within{border-color:var(--orange)}
+.signup-field input[type=email]{min-width:0;flex:1;background:transparent;border:0;padding:0 16px;font:inherit;color:white;border-radius:36px}
+.signup-field input::placeholder{color:#c4b7d8}
+.signup-field .cta{margin:0;gap:12px;justify-content:center}
+#signup [role=status]{font-size:14px;margin:16px auto 0;text-wrap:balance}
+#signup .saved [role=status]{color:#ffbf96;font-size:17px}
+#signup .saved .signup-field{display:none}
+@media(max-width:460px){
+ .signup-field{flex-direction:column;border-radius:26px;gap:6px}
+ .signup-field input[type=email]{flex:auto;height:46px;text-align:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ .release{animation:arrive .65s ease-out .12s backwards}
+ .release:before{animation:pulseLine 2.4s ease-out infinite}
+ .signup-field{transition:box-shadow .3s,border-color .3s}
+ .signup-field:focus-within{box-shadow:0 0 30px #ff914e26}
+ .signup-field button span{transition:translate .3s}
+ .signup-field button:hover span{translate:4px 0}
+ #signup .saved [role=status]{animation:arrive .5s ease-out}
+}

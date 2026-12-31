@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#080611">
   <link rel="icon" href="favicon.svg?v=rounded2">
   <link rel="stylesheet" href="brand.css?v=rounded2">
-  <link rel="stylesheet" href="styles.css?v=fullscene1">
-  <script defer src="main.js?v=scroll4"></script>
+  <link rel="stylesheet" href="styles.css?v=launch27">
+  <script defer src="main.js?v=launch27"></script>
 </head>
 <body id="top">
 <a class="skip" href="#product">Skip to product</a>
@@ -22,6 +22,7 @@
 <div class="intro">
   <div class="ground" aria-hidden="true"><i></i></div>
   <section id="product">
+    <a class="release" href="#signup">Releasing 2027 <span aria-hidden="true">↓</span></a>
     <h1><b>Automated</b> site design</h1>
     <p>Test industrial feasibility in one model. Generate parking and precast panel layouts, compare site yield and assess returns.</p>
     <div class="stage">
@@ -127,6 +128,20 @@
     <p>Developa Technologies is building Developa 3D so all three can evaluate the same proposal. Each option keeps its own geometry and financial assumptions together, giving the team a clear basis for choosing a concept to take into detailed design.</p>
     <p class="note">Developa 3D is in development. The preview shows work in progress.</p>
     <button class="open text">View product preview ↗</button></div>
+  </section>
+  <section id="signup" aria-labelledby="launch-title">
+    <div class="ground" aria-hidden="true"><i></i></div>
+    <small>Developa 3D</small>
+    <h2 id="launch-title">Releasing <b>2027</b></h2>
+    <p>Get an email when Developa 3D launches.</p>
+    <form action="/api/signup" method="post">
+      <div class="signup-field">
+        <input type="email" name="email" aria-label="Email address" placeholder="Your email address" autocomplete="email" maxlength="254" required>
+        <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
+        <button class="cta" type="submit">Notify me <span aria-hidden="true">→</span></button>
+      </div>
+      <p role="status" aria-live="polite">We’ll only use your email for the launch announcement.</p>
+    </form>
   </section>
 </main>
 <footer>
